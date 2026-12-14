@@ -16,9 +16,8 @@ SRCS		:= main.cpp \
 			   network/Server.cpp \
 			   network/Client.cpp \
 			   network/ServerManager.cpp \
-			   network/CgiHandler.cpp \
-			   utils/Utils.cpp
-
+			   network/CgiHandler.cpp
+			   
 OBJS		:= $(addprefix $(OBJ_DIR)/, $(SRCS:.cpp=.o))
 DEPS		:= $(OBJS:.o=.d)
 

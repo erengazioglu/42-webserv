@@ -6,7 +6,7 @@
 /*   By: egaziogl <egaziogl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 16:39:53 by egaziogl          #+#    #+#             */
-/*   Updated: 2026/12/19 17:51:48 by egaziogl         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:58:48 by egaziogl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -21,5 +21,11 @@
 
 #include <string>
 #include <iostream>
+#include <iomanip>
+#include <netdb.h>
+
+typedef struct addrinfo t_ai;
 
 int print_err(const std::string&);
+std::ostream& operator<<(std::ostream&, const t_ai&);
+

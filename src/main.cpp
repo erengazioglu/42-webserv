@@ -6,7 +6,7 @@
 /*   By: egaziogl <egaziogl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 16:56:00 by egaziogl          #+#    #+#             */
-/*   Updated: 2026/12/19 17:52:13 by egaziogl         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:59:00 by egaziogl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -16,8 +16,6 @@
 #include <sys/socket.h>
 #include <netdb.h>
 #include <string>
-
-typedef struct addrinfo t_ai;
 
 int main(int argc, char** argv)
 {
@@ -35,9 +33,6 @@ int main(int argc, char** argv)
 	))
 		return print_err(std::string("getaddrinfo error: ") + gai_strerror(err));
 
-	std::cout << result->ai_addr << '\n';
-	std::cout << result->ai_protocol << '\n';
-	std::cout << result->ai_addrlen << '\n';
-	std::cout << result->ai_next << '\n';
+	std::cout << *result;
 	freeaddrinfo(result);
 }

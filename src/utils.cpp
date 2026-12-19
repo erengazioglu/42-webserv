@@ -6,8 +6,13 @@
 /*   By: egaziogl <egaziogl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 16:50:34 by egaziogl          #+#    #+#             */
-/*   Updated: 2026/12/14 16:50:58 by egaziogl         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:51:38 by egaziogl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "utils.hpp"
+
+int print_err(const std::string& err) {
+	std::cerr << RED << err << RST << '\n';
+	return -1;
+}

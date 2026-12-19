@@ -6,7 +6,7 @@
 /*   By: egaziogl <egaziogl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 16:39:53 by egaziogl          #+#    #+#             */
-/*   Updated: 2026/12/14 16:49:56 by egaziogl         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:51:48 by egaziogl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,3 +18,8 @@
 #define YEL	"\033[33m"
 #define BLU	"\033[34m"
 #define CYN	"\033[36m"
+
+#include <string>
+#include <iostream>
+
+int print_err(const std::string&);

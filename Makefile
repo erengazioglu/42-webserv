@@ -6,18 +6,19 @@ CPPFLAGS	:= -Iinclude -MMD -MP
 SRC_DIR		:= src
 OBJ_DIR		:= obj
 
-SRCS		:= main.cpp \
-			   shared/ServerConfig.cpp \
-			   shared/LocationConfig.cpp \
-			   app/ConfigParser.cpp \
-			   app/HttpRequest.cpp \
-			   app/HttpResponse.cpp \
-			   app/Router.cpp \
-			   network/Server.cpp \
-			   network/Client.cpp \
-			   network/ServerManager.cpp \
-			   network/CgiHandler.cpp
-			   
+SRCS		:=	main.cpp \
+				utils.cpp \
+				shared/ServerConfig.cpp \
+				shared/LocationConfig.cpp \
+				app/ConfigParser.cpp \
+				app/HttpRequest.cpp \
+				app/HttpResponse.cpp \
+				app/Router.cpp \
+				network/Server.cpp \
+				network/Client.cpp \
+				network/ServerManager.cpp \
+				network/CgiHandler.cpp
+
 OBJS		:= $(addprefix $(OBJ_DIR)/, $(SRCS:.cpp=.o))
 DEPS		:= $(OBJS:.o=.d)
 

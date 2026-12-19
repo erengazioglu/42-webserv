@@ -6,26 +6,22 @@
 /*   By: egaziogl <egaziogl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 22:26:37 by egaziogl          #+#    #+#             */
-/*   Updated: 2026/12/16 22:28:28 by egaziogl         ###   ########.fr       */
+/*   Updated: 2026/12/19 17:33:17 by egaziogl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "shared/LocationConfig.hpp"
 #include "shared/ServerConfig.hpp"
 
-LocationConfig::LocationConfig()
-	: ServerConfig() {}
+LocationConfig::LocationConfig() {}
 
-LocationConfig::LocationConfig(const LocationConfig& other)
-	: ServerConfig(other) {
+LocationConfig::LocationConfig(const LocationConfig& other) {
 	(void) other;
 }
 
 LocationConfig& LocationConfig::operator=(const LocationConfig& other)
 {
-	if (this != &other) {
-		ServerConfig::operator=(other);
-	}
+	(void) other;
 	return *this;
 }
 

@@ -1,4 +1,6 @@
 webserv
 *.d
 *.o
+conf/*.log
+conf/*.pid
 CLAUDE.md

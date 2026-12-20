@@ -6,7 +6,7 @@
 /*   By: egaziogl <egaziogl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/14 16:56:00 by egaziogl          #+#    #+#             */
-/*   Updated: 2026/12/20 13:43:02 by egaziogl         ###   ########.fr       */
+/*   Updated: 2026/12/21 00:25:38 by egaziogl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,10 @@
 #include <string>
 #include <cstring>
 #include <cerrno>
+#include <cstdio>
 #include <unistd.h>
+#include <vector>
+#include <poll.h>
 
 int main(int argc, char** argv)
 {
@@ -45,12 +48,32 @@ int main(int argc, char** argv)
 	}
 	std::cout << "---\nsocket fd: " << sock << '\n';
 
-	if (bind(sock, result->ai_addr, result->ai_addrlen) == -1) {
+	if (bind(sock, result->ai_addr, result->ai_addrlen) == -1
+		|| listen(sock, 20) == -1) {
 		freeaddrinfo(result);
 		close(sock);
 		return print_err(std::string("bind error: ") + std::strerror(errno));
 	}
 
+
+	std::vector<struct pollfd> fds;
+	struct pollfd pfd = {sock, POLLIN, 0};
+	fds.push_back(pfd);
+	while (std::cin.get() != EOF) {
+		int ready = poll(&fds[0], fds.size(), 2000);
+		if (ready == 0) {
+			std::cout << CYN << "timeout!" << RST << std::endl;
+		} else {
+			std::cout << GRN << "events: " << ready << RST << std::endl;
+			for (size_t i = 0; i < fds.size(); i++) {
+				if (fds[i].revents != 0)
+					std::cout << "fds[" << i << "]\n";
+			}
+		}
+	}
+	
+
+	// close(fd);
 	freeaddrinfo(result);
 	close(sock);
 }

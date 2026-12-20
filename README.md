@@ -1,6 +1,16 @@
 # README
 
+## Testing
+
+- **testing insufficient fds:** `ulimit -n 3; ./webserv localhost` for testing insufficient fds
+- **testing memory leak on socket failure:** add ` | 0x40000000` to socktype flags & run with valgrind
+- **testing fd leaks:** `valgrind --track-fds=yes ./webserv localhost`
+
 ## Resources
+
+### Useful man files:
+
+- `getaddrinfo`, `socket`, `bind`
 
 ### Online resources:
 

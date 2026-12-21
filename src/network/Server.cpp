@@ -6,7 +6,7 @@
 /*   By: egaziogl <egaziogl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/21 01:42:17 by egaziogl          #+#    #+#             */
-/*   Updated: 2026/12/21 10:26:15 by egaziogl         ###   ########.fr       */
+/*   Updated: 2026/12/21 10:28:39 by egaziogl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -43,10 +43,7 @@ Server::Server(const std::string& host, const std::string& port) {
 	}
 }
 
-Server::Server(const Server& other)
-{
-	(void)other;
-}
+Server::Server(const Server&) {}
 
 Server& Server::operator=(const Server& other)
 {

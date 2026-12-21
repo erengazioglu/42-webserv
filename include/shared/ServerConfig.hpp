@@ -6,7 +6,7 @@
 /*   By: egaziogl <egaziogl@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/16 22:24:06 by egaziogl          #+#    #+#             */
-/*   Updated: 2026/12/19 17:33:32 by egaziogl         ###   ########.fr       */
+/*   Updated: 2026/12/21 19:16:15 by egaziogl         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,8 +17,8 @@
 #include "shared/LocationConfig.hpp"
 
 typedef struct s_listen {
-	std::string 	host;	
-	unsigned short	port;	// pass directly into `htons`
+	std::string	host;	
+	std::string	port;
 }	t_listen;
 
 typedef struct s_logs {
